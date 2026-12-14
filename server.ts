@@ -1,11 +1,9 @@
 import express from "express";
 import http from "node:http";
-import { createRequire } from "node:module";
 import { createProxyMiddleware } from "http-proxy-middleware";
+import config from "./proxy.config.js";
 
 // Keep upstream selection in proxy.config.js; never derive it from request input.
-const require = createRequire(import.meta.url);
-const config = require("./proxy.config.js") as { target: string };
 const target = new URL(config.target);
 if (target.protocol !== "https:") {
   throw new Error("proxy.config.js target must use HTTPS");
